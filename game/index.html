@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant Hearth — Four-Season Botanical Garden</title>
+  <link rel="stylesheet" href="./styles/garden.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="top-hud">
+      <div class="brand-cluster">
+        <div class="crest-badge" aria-hidden="true">🌿</div>
+        <div>
+          <h1>Verdant Hearth</h1>
+          <p class="subtitle" id="season-motto">Spring Planting &amp; Soil Craft</p>
+        </div>
+      </div>
+
+      <section id="calendar-strip" aria-label="Season Calendar">
+        <div class="cal-header">
+          <span class="season-pill" id="season-badge">Spring · Year 1</span>
+          <span class="day-counter" id="day-badge">Day 1 / 12</span>
+          <span class="weather-pill" id="weather-badge">☀ Warm Sun</span>
+        </div>
+        <div class="cal-days" id="calendar-days"></div>
+      </section>
+
+      <div class="hud-actions">
+        <div class="stat-chip gold-chip" title="Garden Gold">
+          <span class="chip-label">Gold</span>
+          <strong id="gold-value">120g</strong>
+        </div>
+        <div class="stat-chip can-chip" title="Watering Can Reserve (Click Well to Refill)">
+          <span class="chip-label" id="can-tier-label">Copper Can</span>
+          <strong id="water-value">16 / 16</strong>
+        </div>
+        <button id="btn-end-day" class="primary-btn" type="button">End Day ⏭</button>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound">🔊</button>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <aside id="left-panel" class="side-panel">
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Seed Satchel</h2>
+            <span class="hint-tag">Q / E cycle</span>
+          </div>
+          <div id="seed-list" class="inventory-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Village Orders</h2>
+            <span class="hint-tag">+40% Bonus</span>
+          </div>
+          <div id="order-list" class="order-list"></div>
+        </section>
+      </aside>
+
+      <section id="garden-stage">
+        <canvas id="garden-canvas" width="760" height="540"></canvas>
+        <div id="toast-banner" class="toast hidden" aria-live="polite"></div>
+      </section>
+
+      <aside id="right-panel" class="side-panel">
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Harvest Basket</h2>
+            <button id="btn-sell-all" class="mini-btn" type="button">Sell All</button>
+          </div>
+          <div id="harvest-list" class="inventory-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>Bed &amp; Soil</h2>
+            <span class="hint-tag" id="bed-coord">Bed (1,1)</span>
+          </div>
+          <div id="bed-inspector" class="inspector-box"></div>
+        </section>
+
+        <section class="card upgrade-card">
+          <div class="card-title-row">
+            <h2>Shed &amp; Care</h2>
+            <span class="hint-tag">Soil Carryover</span>
+          </div>
+          <div class="shed-actions">
+            <button id="btn-buy-compost" class="shed-btn" type="button">Buy Mulch (+3) · 18g</button>
+            <button id="btn-upgrade-can" class="shed-btn" type="button">Upgrade Can · 95g</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="tool-dock">
+      <div id="hotbar" role="toolbar" aria-label="Garden Tools"></div>
+      <div class="controls-legend">
+        <span><b>Click</b> Use Tool</span>
+        <span><b>1–5</b> Switch Tool</span>
+        <span><b>WASD</b> Move</span>
+        <span><b>Enter</b> Act</span>
+        <span><b>Space</b> End Day</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
